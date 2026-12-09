@@ -1,0 +1,22 @@
+{
+  "target": "Reported history of heart failure, coronary heart disease, angina, heart attack or stroke in selected adults 20+; not diagnosis or future risk",
+  "model": "logistic_sigmoid",
+  "baseline_probability": 0.16238714589851982,
+  "probability": 0.03273814587276059,
+  "contributions": {
+    "age": -0.07014849066203348,
+    "sex_code": -0.006211947981471005,
+    "bmi": 0.0006866053820036482,
+    "waist_cm": -0.011008948723476478,
+    "smoking_code": -0.025105239367080926,
+    "sitting_minutes": -0.0009952120604008608,
+    "sleep_hours": -0.0009329533508654142,
+    "systolic": -0.0025330756998223234,
+    "diastolic": -0.001404049229571646,
+    "hba1c": -0.0039945768903918285,
+    "total_cholesterol": -0.008030410513390486,
+    "hdl_cholesterol": 2.9299070741728876e-05
+  },
+  "additivity_error": -1.6653345369377348e-16,
+  "warning": "Synthetic research demonstration; not diagnosis, future risk or medical advice. Shapley values are not causal."
+}

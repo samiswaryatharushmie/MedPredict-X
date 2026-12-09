@@ -1,0 +1,22 @@
+{
+  "target": "Single-visit eGFR <60 mL/min/1.73m2 or uACR >=30 mg/g in selected adults 20+ without reported weak/failing kidneys; not CKD diagnosis or future risk",
+  "model": "random_forest",
+  "baseline_probability": 0.14322334896618805,
+  "probability": 0.058745115719458264,
+  "contributions": {
+    "age": -0.036865625075836336,
+    "sex_code": 0.007936410312440053,
+    "bmi": -0.004725804240831016,
+    "waist_cm": -0.0015310204201063311,
+    "smoking_code": 0.0021575434134240854,
+    "sitting_minutes": -0.0029081597881321216,
+    "sleep_hours": -0.00926312002641225,
+    "systolic": -0.019428117788760645,
+    "diastolic": -0.008474738338206307,
+    "hba1c": -0.006971279143341895,
+    "total_cholesterol": 0.0006384697756308496,
+    "hdl_cholesterol": -0.005042791926597954
+  },
+  "additivity_error": 8.326672684688674e-17,
+  "warning": "Synthetic research demonstration; not diagnosis, future risk or medical advice. Shapley values are not causal."
+}

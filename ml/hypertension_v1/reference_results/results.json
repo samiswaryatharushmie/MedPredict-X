@@ -1,0 +1,1450 @@
+{
+  "target": "Mean measured SBP >=130 or DBP >=80 mmHg in selected adults aged 20+ without reported hypertension; not diagnosis or future risk",
+  "protocol": {
+    "cohort": "Adults 20+ reporting no hypertension (BPQ020=2), exclude known pregnancy and contradictory medication responses, at least two valid paired BP readings, positive examination weight and complete basic features. Other features imputed within folds. No diabetes-based exclusion.",
+    "outcome": "Mean of all valid paired readings (at least two); SBP >=130 OR DBP >=80. No BP or medication predictors.",
+    "selection": "Lowest pooled development 5-fold OOF Brier score; inner 3-fold sigmoid calibration where applicable. Threshold selected for >=80% development OOF sensitivity.",
+    "evaluation": "2021-2023 later-period, new outcome but survey periods previously used for other research; no external clinical or local population validation.",
+    "weighting": "Unweighted sample-based results. No national prevalence estimate or survey-design inference. Blood-test missingness may affect results.",
+    "uncertainty": "IID bootstrap conditional on fitted models, not survey-design or training uncertainty.",
+    "limitations": "Cross-sectional same-visit measurements; self-reported history; structural medication skips; unknown pregnancy retained; no causal or prospective claims. Direct BP measurement is preferable for actual screening."
+  },
+  "development": {
+    "files": {
+      "P_DEMO.xpt": {
+        "rows": 15560,
+        "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913"
+      },
+      "P_BMX.xpt": {
+        "rows": 14300,
+        "sha256": "7038d0da3169420a4a3cbaec09ac586a701b38e1c7b925431b60e13ac24fed66"
+      },
+      "P_BPXO.xpt": {
+        "rows": 11656,
+        "sha256": "5edbcb81e99fe8dad38deb8b642570278b200c525d88ffa29ae3ceb4dd38bde4"
+      },
+      "P_GHB.xpt": {
+        "rows": 10409,
+        "sha256": "dac9e423f56041c2ec46486cb16be16d3347e0a81a575985882ffad5a60e1195"
+      },
+      "P_BPQ.xpt": {
+        "rows": 10195,
+        "sha256": "88af3557dd185cee2533c94c5302b361e89a54eb50754704f35d4e8120868c02"
+      },
+      "P_SMQ.xpt": {
+        "rows": 11137,
+        "sha256": "29b7f6c59ab570c042c866312f0eb4329009e85fadbda6f9427a8bf31ecb3a3f"
+      },
+      "P_PAQ.xpt": {
+        "rows": 9693,
+        "sha256": "d0e13cebf96181949e983ab58d14c58689e801e8711d366d2b5daab3c7b9ee65"
+      },
+      "P_SLQ.xpt": {
+        "rows": 10195,
+        "sha256": "6eb2495efaefddbebe9b39cf2f1fe8d8ce904d80addc1c5da62540921461ae2b"
+      },
+      "P_TCHOL.xpt": {
+        "rows": 12198,
+        "sha256": "759cd9c408b5d1b91f6cfb5d5e67920a301f7478c0e90ce7adf4bbd277a45ac8"
+      },
+      "P_HDL.xpt": {
+        "rows": 12198,
+        "sha256": "04a344f00fe34b3dc4202ee9e47cf61e67d1f985d7c9ece228e25caa85c7fbd7"
+      }
+    },
+    "flow": {
+      "demographics": 15560,
+      "age_20_plus": 9232,
+      "explicit_no_reported_hypertension": 5657,
+      "no_conflicting_medication_response": 5657,
+      "exclude_known_pregnancy": 5578,
+      "at_least_two_paired_bp_readings": 4597,
+      "positive_exam_weight": 4597,
+      "complete_basic_features": 4487
+    },
+    "n": 4487,
+    "positives": 1491,
+    "missing": {
+      "age": 0,
+      "sex_code": 0,
+      "bmi": 0,
+      "waist_cm": 0,
+      "smoking_code": 1,
+      "sitting_minutes": 24,
+      "sleep_hours": 43,
+      "total_cholesterol": 259,
+      "hdl_cholesterol": 259,
+      "hba1c": 183
+    },
+    "medication_variable": "BPQ050A",
+    "readings": {
+      "3": 4480,
+      "2": 7
+    }
+  },
+  "versions": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "modes": {
+    "basic": {
+      "selected": "logistic_sigmoid",
+      "features": [
+        "age",
+        "sex_code",
+        "bmi",
+        "waist_cm"
+      ],
+      "candidates": [
+        {
+          "model": "logistic",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.7019153192407672,
+          "average_precision": 0.4882611355018954,
+          "brier": 0.1996972716362669,
+          "sensitivity": 0.26626425217974514,
+          "specificity": 0.8861815754339119,
+          "precision": 0.537940379403794,
+          "npv": 0.708188850360096,
+          "accuracy": 0.6801872074882995,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.33254649772516665,
+          "confusion": [
+            2655.0,
+            341.0,
+            1094.0,
+            397.0
+          ]
+        },
+        {
+          "model": "random_forest",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.6868948448143244,
+          "average_precision": 0.4729465116880452,
+          "brier": 0.20220006099792148,
+          "sensitivity": 0.3091884641180416,
+          "specificity": 0.852803738317757,
+          "precision": 0.5110864745011087,
+          "npv": 0.7126917712691772,
+          "accuracy": 0.6721640294183195,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.33213355615752643,
+          "confusion": [
+            2555.0,
+            441.0,
+            1030.0,
+            461.0
+          ]
+        },
+        {
+          "model": "hist_gradient",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.682317648660096,
+          "average_precision": 0.47108079166028827,
+          "brier": 0.20401986251253376,
+          "sensitivity": 0.3118712273641851,
+          "specificity": 0.8544726301735648,
+          "precision": 0.516093229744728,
+          "npv": 0.7138873396542108,
+          "accuracy": 0.6741698239358146,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3308369999418818,
+          "confusion": [
+            2560.0,
+            436.0,
+            1026.0,
+            465.0
+          ]
+        },
+        {
+          "model": "logistic_sigmoid",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.7019668075206915,
+          "average_precision": 0.48837233973212874,
+          "brier": 0.199649513606755,
+          "sensitivity": 0.2608987256874581,
+          "specificity": 0.8878504672897196,
+          "precision": 0.5365517241379311,
+          "npv": 0.7070707070707071,
+          "accuracy": 0.6795186093158012,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3323860183179939,
+          "confusion": [
+            2660.0,
+            336.0,
+            1102.0,
+            389.0
+          ]
+        }
+      ],
+      "threshold": 0.26523659332400107,
+      "development_oof": {
+        "n": 4487,
+        "positives": 1491,
+        "roc_auc": 0.7019668075206915,
+        "average_precision": 0.48837233973212874,
+        "brier": 0.199649513606755,
+        "sensitivity": 0.8001341381623072,
+        "specificity": 0.4939919893190921,
+        "precision": 0.4403839055001846,
+        "npv": 0.8323959505061868,
+        "accuracy": 0.5957209716960107,
+        "observed_fraction": 0.33229329173166927,
+        "mean_probability": 0.3323860183179939,
+        "confusion": [
+          1480.0,
+          1516.0,
+          298.0,
+          1193.0
+        ]
+      },
+      "later_period": {
+        "n": 3492,
+        "positives": 1104,
+        "roc_auc": 0.6690221943048577,
+        "average_precision": 0.4248236370907529,
+        "brier": 0.2044089237873279,
+        "sensitivity": 0.8242753623188406,
+        "specificity": 0.42462311557788945,
+        "precision": 0.39842381786339753,
+        "npv": 0.8394039735099338,
+        "accuracy": 0.5509736540664376,
+        "observed_fraction": 0.3161512027491409,
+        "mean_probability": 0.35275623589259775,
+        "confusion": [
+          1014.0,
+          1374.0,
+          194.0,
+          910.0
+        ]
+      },
+      "calibration": [
+        {
+          "n": 37,
+          "mean_probability": 0.09294285085519921,
+          "observed_fraction": 0.02702702702702703
+        },
+        {
+          "n": 622,
+          "mean_probability": 0.15770630134408056,
+          "observed_fraction": 0.10610932475884244
+        },
+        {
+          "n": 827,
+          "mean_probability": 0.2485619873361038,
+          "observed_fraction": 0.23337363966142685
+        },
+        {
+          "n": 708,
+          "mean_probability": 0.35119198331492907,
+          "observed_fraction": 0.365819209039548
+        },
+        {
+          "n": 606,
+          "mean_probability": 0.44756458131876026,
+          "observed_fraction": 0.4570957095709571
+        },
+        {
+          "n": 446,
+          "mean_probability": 0.5442381108186105,
+          "observed_fraction": 0.4663677130044843
+        },
+        {
+          "n": 196,
+          "mean_probability": 0.6414928494994278,
+          "observed_fraction": 0.40816326530612246
+        },
+        {
+          "n": 50,
+          "mean_probability": 0.7280190179841276,
+          "observed_fraction": 0.4
+        }
+      ],
+      "ci_iid": {
+        "roc_auc": [
+          0.6524686422681472,
+          0.6868374888342685
+        ],
+        "sensitivity": [
+          0.8039509369248787,
+          0.846372816893673
+        ],
+        "specificity": [
+          0.40574219637393183,
+          0.4426008537901865
+        ]
+      },
+      "subgroups": {
+        "age_group=40-59": {
+          "n": 1062,
+          "positives": 354,
+          "roc_auc": 0.6408519263302372,
+          "average_precision": 0.42968205613835553,
+          "brier": 0.21261006471769664,
+          "sensitivity": 0.884180790960452,
+          "specificity": 0.2627118644067797,
+          "precision": 0.37485029940119763,
+          "npv": 0.8193832599118943,
+          "accuracy": 0.4698681732580038,
+          "observed_fraction": 0.3333333333333333,
+          "mean_probability": 0.347877993112491,
+          "confusion": [
+            186.0,
+            522.0,
+            41.0,
+            313.0
+          ]
+        },
+        "age_group=20-39": {
+          "n": 1270,
+          "positives": 267,
+          "roc_auc": 0.7130182486249117,
+          "average_precision": 0.4251636345009631,
+          "brier": 0.15121093436018432,
+          "sensitivity": 0.42696629213483145,
+          "specificity": 0.8255234297108675,
+          "precision": 0.3944636678200692,
+          "npv": 0.8440366972477065,
+          "accuracy": 0.7417322834645669,
+          "observed_fraction": 0.21023622047244095,
+          "mean_probability": 0.21356291084120457,
+          "confusion": [
+            828.0,
+            175.0,
+            153.0,
+            114.0
+          ]
+        },
+        "age_group=60+": {
+          "n": 1160,
+          "positives": 483,
+          "roc_auc": 0.5436908049457019,
+          "average_precision": 0.4357702200601794,
+          "brier": 0.2551432642221734,
+          "sensitivity": 1.0,
+          "specificity": 0.0,
+          "precision": 0.4163793103448276,
+          "npv": null,
+          "accuracy": 0.4163793103448276,
+          "observed_fraction": 0.4163793103448276,
+          "mean_probability": 0.5096150433475483,
+          "confusion": [
+            0.0,
+            677.0,
+            0.0,
+            483.0
+          ]
+        },
+        "sex_code=2.0": {
+          "n": 1934,
+          "positives": 531,
+          "roc_auc": 0.6923152298075284,
+          "average_precision": 0.40388314172736683,
+          "brier": 0.18401060904731134,
+          "sensitivity": 0.7815442561205274,
+          "specificity": 0.5039201710620099,
+          "precision": 0.37353735373537356,
+          "npv": 0.8590522478736331,
+          "accuracy": 0.5801447776628749,
+          "observed_fraction": 0.2745604963805584,
+          "mean_probability": 0.3109248482171318,
+          "confusion": [
+            707.0,
+            696.0,
+            116.0,
+            415.0
+          ]
+        },
+        "sex_code=1.0": {
+          "n": 1558,
+          "positives": 573,
+          "roc_auc": 0.6215022900222358,
+          "average_precision": 0.43829913854642927,
+          "brier": 0.22973006673161034,
+          "sensitivity": 0.8638743455497382,
+          "specificity": 0.3116751269035533,
+          "precision": 0.4219948849104859,
+          "npv": 0.7974025974025974,
+          "accuracy": 0.5147625160462131,
+          "observed_fraction": 0.36777920410783055,
+          "mean_probability": 0.40468300339218133,
+          "confusion": [
+            307.0,
+            678.0,
+            78.0,
+            495.0
+          ]
+        },
+        "race_code=2.0": {
+          "n": 365,
+          "positives": 92,
+          "roc_auc": 0.690516005733397,
+          "average_precision": 0.380160007862895,
+          "brier": 0.17989835496729026,
+          "sensitivity": 0.75,
+          "specificity": 0.5567765567765568,
+          "precision": 0.3631578947368421,
+          "npv": 0.8685714285714285,
+          "accuracy": 0.6054794520547945,
+          "observed_fraction": 0.25205479452054796,
+          "mean_probability": 0.31000087502010554,
+          "confusion": [
+            152.0,
+            121.0,
+            23.0,
+            69.0
+          ]
+        },
+        "race_code=1.0": {
+          "n": 259,
+          "positives": 70,
+          "roc_auc": 0.709448223733938,
+          "average_precision": 0.47512881275791297,
+          "brier": 0.17829164620198243,
+          "sensitivity": 0.8,
+          "specificity": 0.5238095238095238,
+          "precision": 0.3835616438356164,
+          "npv": 0.8761061946902655,
+          "accuracy": 0.5984555984555985,
+          "observed_fraction": 0.2702702702702703,
+          "mean_probability": 0.31046914357894934,
+          "confusion": [
+            99.0,
+            90.0,
+            14.0,
+            56.0
+          ]
+        },
+        "race_code=3.0": {
+          "n": 2117,
+          "positives": 695,
+          "roc_auc": 0.6485201712048083,
+          "average_precision": 0.4160726572446088,
+          "brier": 0.21370789858654518,
+          "sensitivity": 0.8561151079136691,
+          "specificity": 0.35654008438818563,
+          "precision": 0.39403973509933776,
+          "npv": 0.8352553542009885,
+          "accuracy": 0.5205479452054794,
+          "observed_fraction": 0.32829475673122344,
+          "mean_probability": 0.3775327271511362,
+          "confusion": [
+            507.0,
+            915.0,
+            100.0,
+            595.0
+          ]
+        },
+        "race_code=7.0": {
+          "n": 224,
+          "positives": 72,
+          "roc_auc": 0.697094298245614,
+          "average_precision": 0.47800137490848604,
+          "brier": 0.19740378196638603,
+          "sensitivity": 0.8194444444444444,
+          "specificity": 0.45394736842105265,
+          "precision": 0.4154929577464789,
+          "npv": 0.8414634146341463,
+          "accuracy": 0.5714285714285714,
+          "observed_fraction": 0.32142857142857145,
+          "mean_probability": 0.33966559163630533,
+          "confusion": [
+            69.0,
+            83.0,
+            13.0,
+            59.0
+          ]
+        },
+        "race_code=6.0": {
+          "n": 206,
+          "positives": 53,
+          "roc_auc": 0.7135281785670242,
+          "average_precision": 0.4371174028352346,
+          "brier": 0.17312889290168784,
+          "sensitivity": 0.7547169811320755,
+          "specificity": 0.5751633986928104,
+          "precision": 0.38095238095238093,
+          "npv": 0.8712871287128713,
+          "accuracy": 0.6213592233009708,
+          "observed_fraction": 0.25728155339805825,
+          "mean_probability": 0.2897827886502828,
+          "confusion": [
+            88.0,
+            65.0,
+            13.0,
+            40.0
+          ]
+        },
+        "race_code=4.0": {
+          "n": 321,
+          "positives": 122,
+          "roc_auc": 0.6823461570145811,
+          "average_precision": 0.5581556610108587,
+          "brier": 0.21698724464187022,
+          "sensitivity": 0.7459016393442623,
+          "specificity": 0.49748743718592964,
+          "precision": 0.47643979057591623,
+          "npv": 0.7615384615384615,
+          "accuracy": 0.5919003115264797,
+          "observed_fraction": 0.38006230529595014,
+          "mean_probability": 0.3216380616829244,
+          "confusion": [
+            99.0,
+            100.0,
+            31.0,
+            91.0
+          ]
+        }
+      },
+      "artifact_sha256": "919df82cadef01ebfcb98ad0550451d3bfd2279993d8741ea9c210816329a1b8"
+    },
+    "lifestyle": {
+      "selected": "logistic_sigmoid",
+      "features": [
+        "age",
+        "sex_code",
+        "bmi",
+        "waist_cm",
+        "smoking_code",
+        "sitting_minutes",
+        "sleep_hours"
+      ],
+      "candidates": [
+        {
+          "model": "logistic",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.7013688718873096,
+          "average_precision": 0.48579508076143363,
+          "brier": 0.1999329447087086,
+          "sensitivity": 0.28034875922199864,
+          "specificity": 0.8835113484646195,
+          "precision": 0.5449804432855281,
+          "npv": 0.7115591397849462,
+          "accuracy": 0.6830844662357923,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3326046635116975,
+          "confusion": [
+            2647.0,
+            349.0,
+            1073.0,
+            418.0
+          ]
+        },
+        {
+          "model": "random_forest",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.6824784935693378,
+          "average_precision": 0.45475025637000815,
+          "brier": 0.2026743456286271,
+          "sensitivity": 0.2622401073105298,
+          "specificity": 0.8624833110814419,
+          "precision": 0.48692403486924035,
+          "npv": 0.7014115092290988,
+          "accuracy": 0.6630265210608425,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.33148966813732716,
+          "confusion": [
+            2584.0,
+            412.0,
+            1100.0,
+            391.0
+          ]
+        },
+        {
+          "model": "hist_gradient",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.6805616744525901,
+          "average_precision": 0.4597682806629138,
+          "brier": 0.20457143542852294,
+          "sensitivity": 0.2870556673373575,
+          "specificity": 0.8441255006675568,
+          "precision": 0.4782122905027933,
+          "npv": 0.704064587973274,
+          "accuracy": 0.6590149320258525,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3300317315890663,
+          "confusion": [
+            2529.0,
+            467.0,
+            1063.0,
+            428.0
+          ]
+        },
+        {
+          "model": "logistic_sigmoid",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.7013708866460893,
+          "average_precision": 0.486011945715666,
+          "brier": 0.19985653964145494,
+          "sensitivity": 0.2749832327297116,
+          "specificity": 0.8881842456608812,
+          "precision": 0.5503355704697986,
+          "npv": 0.7111170497060395,
+          "accuracy": 0.684421662580789,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.33260836046228925,
+          "confusion": [
+            2661.0,
+            335.0,
+            1081.0,
+            410.0
+          ]
+        }
+      ],
+      "threshold": 0.26646583518103384,
+      "development_oof": {
+        "n": 4487,
+        "positives": 1491,
+        "roc_auc": 0.7013708866460893,
+        "average_precision": 0.486011945715666,
+        "brier": 0.19985653964145494,
+        "sensitivity": 0.8001341381623072,
+        "specificity": 0.49666221628838453,
+        "precision": 0.44168826360607183,
+        "npv": 0.8331466965285554,
+        "accuracy": 0.5975039001560063,
+        "observed_fraction": 0.33229329173166927,
+        "mean_probability": 0.33260836046228925,
+        "confusion": [
+          1488.0,
+          1508.0,
+          298.0,
+          1193.0
+        ]
+      },
+      "later_period": {
+        "n": 3492,
+        "positives": 1104,
+        "roc_auc": 0.6692440918359917,
+        "average_precision": 0.42528796228319055,
+        "brier": 0.20429598347997543,
+        "sensitivity": 0.8251811594202898,
+        "specificity": 0.42922948073701844,
+        "precision": 0.40061565523306947,
+        "npv": 0.8415435139573071,
+        "accuracy": 0.5544100801832761,
+        "observed_fraction": 0.3161512027491409,
+        "mean_probability": 0.3532792019714485,
+        "confusion": [
+          1025.0,
+          1363.0,
+          193.0,
+          911.0
+        ]
+      },
+      "calibration": [
+        {
+          "n": 38,
+          "mean_probability": 0.09192602730573847,
+          "observed_fraction": 0.0
+        },
+        {
+          "n": 635,
+          "mean_probability": 0.15712401422468758,
+          "observed_fraction": 0.12440944881889764
+        },
+        {
+          "n": 801,
+          "mean_probability": 0.24885276747331522,
+          "observed_fraction": 0.2222222222222222
+        },
+        {
+          "n": 694,
+          "mean_probability": 0.35025795776666635,
+          "observed_fraction": 0.3559077809798271
+        },
+        {
+          "n": 633,
+          "mean_probability": 0.44760612819297474,
+          "observed_fraction": 0.4565560821484992
+        },
+        {
+          "n": 448,
+          "mean_probability": 0.5455039203347369,
+          "observed_fraction": 0.46875
+        },
+        {
+          "n": 197,
+          "mean_probability": 0.6433400437486815,
+          "observed_fraction": 0.4213197969543147
+        },
+        {
+          "n": 45,
+          "mean_probability": 0.7270078823974612,
+          "observed_fraction": 0.37777777777777777
+        },
+        {
+          "n": 1,
+          "mean_probability": 0.8001669953205198,
+          "observed_fraction": 1.0
+        }
+      ],
+      "ci_iid": {
+        "roc_auc": [
+          0.6527483597302824,
+          0.6873829383482006
+        ],
+        "sensitivity": [
+          0.8040279390889147,
+          0.8468786240610894
+        ],
+        "specificity": [
+          0.409997461928934,
+          0.4476518979631361
+        ]
+      },
+      "subgroups": {
+        "age_group=40-59": {
+          "n": 1062,
+          "positives": 354,
+          "roc_auc": 0.6448737591369019,
+          "average_precision": 0.43108882336798426,
+          "brier": 0.2120297718907402,
+          "sensitivity": 0.8813559322033898,
+          "specificity": 0.268361581920904,
+          "precision": 0.3759036144578313,
+          "npv": 0.8189655172413793,
+          "accuracy": 0.4726930320150659,
+          "observed_fraction": 0.3333333333333333,
+          "mean_probability": 0.34984652862035326,
+          "confusion": [
+            190.0,
+            518.0,
+            42.0,
+            312.0
+          ]
+        },
+        "age_group=20-39": {
+          "n": 1270,
+          "positives": 267,
+          "roc_auc": 0.7055276119207919,
+          "average_precision": 0.4176240638205636,
+          "brier": 0.15166140843371187,
+          "sensitivity": 0.4344569288389513,
+          "specificity": 0.8315054835493519,
+          "precision": 0.4070175438596491,
+          "npv": 0.8467005076142132,
+          "accuracy": 0.7480314960629921,
+          "observed_fraction": 0.21023622047244095,
+          "mean_probability": 0.21379237777106813,
+          "confusion": [
+            834.0,
+            169.0,
+            151.0,
+            116.0
+          ]
+        },
+        "age_group=60+": {
+          "n": 1160,
+          "positives": 483,
+          "roc_auc": 0.5449997094721262,
+          "average_precision": 0.43668143093949535,
+          "brier": 0.25484135159766735,
+          "sensitivity": 1.0,
+          "specificity": 0.0014771048744460858,
+          "precision": 0.4167385677308024,
+          "npv": 1.0,
+          "accuracy": 0.41724137931034483,
+          "observed_fraction": 0.4163793103448276,
+          "mean_probability": 0.5091358966553678,
+          "confusion": [
+            1.0,
+            676.0,
+            0.0,
+            483.0
+          ]
+        },
+        "sex_code=2.0": {
+          "n": 1934,
+          "positives": 531,
+          "roc_auc": 0.6934373880023034,
+          "average_precision": 0.40467393407435603,
+          "brier": 0.18386015135132544,
+          "sensitivity": 0.7796610169491526,
+          "specificity": 0.5046329294369208,
+          "precision": 0.37330928764652843,
+          "npv": 0.8581818181818182,
+          "accuracy": 0.5801447776628749,
+          "observed_fraction": 0.2745604963805584,
+          "mean_probability": 0.31145214992434,
+          "confusion": [
+            708.0,
+            695.0,
+            117.0,
+            414.0
+          ]
+        },
+        "sex_code=1.0": {
+          "n": 1558,
+          "positives": 573,
+          "roc_auc": 0.6210646610146969,
+          "average_precision": 0.43874137364219007,
+          "brier": 0.22966369807356285,
+          "sensitivity": 0.8673647469458988,
+          "specificity": 0.3218274111675127,
+          "precision": 0.42660944206008583,
+          "npv": 0.806615776081425,
+          "accuracy": 0.5224646983311938,
+          "observed_fraction": 0.36777920410783055,
+          "mean_probability": 0.40520058750361027,
+          "confusion": [
+            317.0,
+            668.0,
+            76.0,
+            497.0
+          ]
+        },
+        "race_code=2.0": {
+          "n": 365,
+          "positives": 92,
+          "roc_auc": 0.6941790093964008,
+          "average_precision": 0.3827904373172101,
+          "brier": 0.1790187365663748,
+          "sensitivity": 0.7608695652173914,
+          "specificity": 0.5677655677655677,
+          "precision": 0.3723404255319149,
+          "npv": 0.8757062146892656,
+          "accuracy": 0.6164383561643836,
+          "observed_fraction": 0.25205479452054796,
+          "mean_probability": 0.3082222608865087,
+          "confusion": [
+            155.0,
+            118.0,
+            22.0,
+            70.0
+          ]
+        },
+        "race_code=1.0": {
+          "n": 259,
+          "positives": 70,
+          "roc_auc": 0.7083144368858655,
+          "average_precision": 0.45955958142235503,
+          "brier": 0.17848869178618945,
+          "sensitivity": 0.8,
+          "specificity": 0.5185185185185185,
+          "precision": 0.38095238095238093,
+          "npv": 0.875,
+          "accuracy": 0.5945945945945946,
+          "observed_fraction": 0.2702702702702703,
+          "mean_probability": 0.30807008794929164,
+          "confusion": [
+            98.0,
+            91.0,
+            14.0,
+            56.0
+          ]
+        },
+        "race_code=3.0": {
+          "n": 2117,
+          "positives": 695,
+          "roc_auc": 0.647584211112123,
+          "average_precision": 0.41398073481496844,
+          "brier": 0.21389649426118915,
+          "sensitivity": 0.8561151079136691,
+          "specificity": 0.35724331926863573,
+          "precision": 0.39430086149768057,
+          "npv": 0.8355263157894737,
+          "accuracy": 0.5210203117619272,
+          "observed_fraction": 0.32829475673122344,
+          "mean_probability": 0.378099067189724,
+          "confusion": [
+            508.0,
+            914.0,
+            100.0,
+            595.0
+          ]
+        },
+        "race_code=7.0": {
+          "n": 224,
+          "positives": 72,
+          "roc_auc": 0.7023026315789473,
+          "average_precision": 0.49957554803031956,
+          "brier": 0.19600633081977667,
+          "sensitivity": 0.8055555555555556,
+          "specificity": 0.4934210526315789,
+          "precision": 0.42962962962962964,
+          "npv": 0.8426966292134831,
+          "accuracy": 0.59375,
+          "observed_fraction": 0.32142857142857145,
+          "mean_probability": 0.34340054989760294,
+          "confusion": [
+            75.0,
+            77.0,
+            14.0,
+            58.0
+          ]
+        },
+        "race_code=6.0": {
+          "n": 206,
+          "positives": 53,
+          "roc_auc": 0.7088420273769885,
+          "average_precision": 0.4199204759967296,
+          "brier": 0.17400358747845127,
+          "sensitivity": 0.7169811320754716,
+          "specificity": 0.5882352941176471,
+          "precision": 0.37623762376237624,
+          "npv": 0.8571428571428571,
+          "accuracy": 0.6213592233009708,
+          "observed_fraction": 0.25728155339805825,
+          "mean_probability": 0.28690948740933103,
+          "confusion": [
+            90.0,
+            63.0,
+            15.0,
+            38.0
+          ]
+        },
+        "race_code=4.0": {
+          "n": 321,
+          "positives": 122,
+          "roc_auc": 0.6840349287420711,
+          "average_precision": 0.5667608351404868,
+          "brier": 0.21576987170590678,
+          "sensitivity": 0.7704918032786885,
+          "specificity": 0.49748743718592964,
+          "precision": 0.4845360824742268,
+          "npv": 0.7795275590551181,
+          "accuracy": 0.6012461059190031,
+          "observed_fraction": 0.38006230529595014,
+          "mean_probability": 0.32678782697141817,
+          "confusion": [
+            99.0,
+            100.0,
+            28.0,
+            94.0
+          ]
+        }
+      },
+      "artifact_sha256": "ded8adc8c2662f43e00944be975f34263fd3aeab99ec425e85e95858384bb413"
+    },
+    "metabolic": {
+      "selected": "logistic_sigmoid",
+      "features": [
+        "age",
+        "sex_code",
+        "bmi",
+        "waist_cm",
+        "smoking_code",
+        "sitting_minutes",
+        "sleep_hours",
+        "total_cholesterol",
+        "hdl_cholesterol",
+        "hba1c"
+      ],
+      "candidates": [
+        {
+          "model": "logistic",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.7074344151244807,
+          "average_precision": 0.4961830549819889,
+          "brier": 0.19780845237102396,
+          "sensitivity": 0.2944332662642522,
+          "specificity": 0.8775033377837116,
+          "precision": 0.5446650124069479,
+          "npv": 0.7142080956261886,
+          "accuracy": 0.6837530644082906,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3325056770604507,
+          "confusion": [
+            2629.0,
+            367.0,
+            1052.0,
+            439.0
+          ]
+        },
+        {
+          "model": "random_forest",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.6989983962520114,
+          "average_precision": 0.4824088416972775,
+          "brier": 0.1986382872435323,
+          "sensitivity": 0.24346076458752516,
+          "specificity": 0.886849132176235,
+          "precision": 0.5170940170940171,
+          "npv": 0.7019815059445178,
+          "accuracy": 0.6730554936483174,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.3312455805246212,
+          "confusion": [
+            2657.0,
+            339.0,
+            1128.0,
+            363.0
+          ]
+        },
+        {
+          "model": "hist_gradient",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.6879584135878913,
+          "average_precision": 0.4712288267718431,
+          "brier": 0.2033261558972049,
+          "sensitivity": 0.3132126089872569,
+          "specificity": 0.8441255006675568,
+          "precision": 0.5,
+          "npv": 0.7117928511117365,
+          "accuracy": 0.6677067082683308,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.32951806314990645,
+          "confusion": [
+            2529.0,
+            467.0,
+            1024.0,
+            467.0
+          ]
+        },
+        {
+          "model": "logistic_sigmoid",
+          "n": 4487,
+          "positives": 1491,
+          "roc_auc": 0.707455905884797,
+          "average_precision": 0.49622468489198873,
+          "brier": 0.19774196897025265,
+          "sensitivity": 0.2870556673373575,
+          "specificity": 0.8821762349799733,
+          "precision": 0.5480153649167734,
+          "npv": 0.7131678359417162,
+          "accuracy": 0.684421662580789,
+          "observed_fraction": 0.33229329173166927,
+          "mean_probability": 0.33242820761465813,
+          "confusion": [
+            2643.0,
+            353.0,
+            1063.0,
+            428.0
+          ]
+        }
+      ],
+      "threshold": 0.2714169833046946,
+      "development_oof": {
+        "n": 4487,
+        "positives": 1491,
+        "roc_auc": 0.707455905884797,
+        "average_precision": 0.49622468489198873,
+        "brier": 0.19774196897025265,
+        "sensitivity": 0.8001341381623072,
+        "specificity": 0.5176902536715621,
+        "precision": 0.4522365428354814,
+        "npv": 0.8388318009734992,
+        "accuracy": 0.6115444617784711,
+        "observed_fraction": 0.33229329173166927,
+        "mean_probability": 0.33242820761465813,
+        "confusion": [
+          1551.0,
+          1445.0,
+          298.0,
+          1193.0
+        ]
+      },
+      "later_period": {
+        "n": 3492,
+        "positives": 1104,
+        "roc_auc": 0.6764271235404073,
+        "average_precision": 0.4400299167412755,
+        "brier": 0.2022529025201241,
+        "sensitivity": 0.8134057971014492,
+        "specificity": 0.44430485762144056,
+        "precision": 0.4035955056179775,
+        "npv": 0.8374112075769534,
+        "accuracy": 0.5609965635738832,
+        "observed_fraction": 0.3161512027491409,
+        "mean_probability": 0.3541743311581353,
+        "confusion": [
+          1061.0,
+          1327.0,
+          206.0,
+          898.0
+        ]
+      },
+      "calibration": [
+        {
+          "n": 90,
+          "mean_probability": 0.08594212899616076,
+          "observed_fraction": 0.05555555555555555
+        },
+        {
+          "n": 644,
+          "mean_probability": 0.153455697390787,
+          "observed_fraction": 0.13354037267080746
+        },
+        {
+          "n": 711,
+          "mean_probability": 0.24821384889161066,
+          "observed_fraction": 0.2222222222222222
+        },
+        {
+          "n": 672,
+          "mean_probability": 0.3494965765832215,
+          "observed_fraction": 0.34672619047619047
+        },
+        {
+          "n": 631,
+          "mean_probability": 0.44784808484502137,
+          "observed_fraction": 0.4358161648177496
+        },
+        {
+          "n": 472,
+          "mean_probability": 0.5457556637679596,
+          "observed_fraction": 0.4788135593220339
+        },
+        {
+          "n": 219,
+          "mean_probability": 0.6370195497213047,
+          "observed_fraction": 0.4474885844748858
+        },
+        {
+          "n": 50,
+          "mean_probability": 0.7343624242948806,
+          "observed_fraction": 0.44
+        },
+        {
+          "n": 3,
+          "mean_probability": 0.8201800698773437,
+          "observed_fraction": 0.3333333333333333
+        }
+      ],
+      "ci_iid": {
+        "roc_auc": [
+          0.6589515831350184,
+          0.6934390780735
+        ],
+        "sensitivity": [
+          0.7910132216650791,
+          0.8345366446568773
+        ],
+        "specificity": [
+          0.42507279914874724,
+          0.46217806324524824
+        ]
+      },
+      "subgroups": {
+        "age_group=40-59": {
+          "n": 1062,
+          "positives": 354,
+          "roc_auc": 0.6479021034823965,
+          "average_precision": 0.4513750789793716,
+          "brier": 0.21075773823400673,
+          "sensitivity": 0.8587570621468926,
+          "specificity": 0.3093220338983051,
+          "precision": 0.3833543505674653,
+          "npv": 0.8141263940520446,
+          "accuracy": 0.4924670433145009,
+          "observed_fraction": 0.3333333333333333,
+          "mean_probability": 0.3612095692572386,
+          "confusion": [
+            219.0,
+            489.0,
+            50.0,
+            304.0
+          ]
+        },
+        "age_group=20-39": {
+          "n": 1270,
+          "positives": 267,
+          "roc_auc": 0.7105686685262564,
+          "average_precision": 0.41180943398034703,
+          "brier": 0.150525721357235,
+          "sensitivity": 0.41947565543071164,
+          "specificity": 0.8364905284147557,
+          "precision": 0.4057971014492754,
+          "npv": 0.8440643863179075,
+          "accuracy": 0.7488188976377953,
+          "observed_fraction": 0.21023622047244095,
+          "mean_probability": 0.21020161688504427,
+          "confusion": [
+            839.0,
+            164.0,
+            155.0,
+            112.0
+          ]
+        },
+        "age_group=60+": {
+          "n": 1160,
+          "positives": 483,
+          "roc_auc": 0.5657800979231845,
+          "average_precision": 0.45452572539884106,
+          "brier": 0.25109892368281883,
+          "sensitivity": 0.9979296066252588,
+          "specificity": 0.004431314623338257,
+          "precision": 0.41695501730103807,
+          "npv": 0.75,
+          "accuracy": 0.41810344827586204,
+          "observed_fraction": 0.4163793103448276,
+          "mean_probability": 0.505358748628461,
+          "confusion": [
+            3.0,
+            674.0,
+            1.0,
+            482.0
+          ]
+        },
+        "sex_code=2.0": {
+          "n": 1934,
+          "positives": 531,
+          "roc_auc": 0.6981099151267193,
+          "average_precision": 0.418772827407478,
+          "brier": 0.18320118622911968,
+          "sensitivity": 0.768361581920904,
+          "specificity": 0.5260156806842481,
+          "precision": 0.38024231127679403,
+          "npv": 0.8571428571428571,
+          "accuracy": 0.5925542916235781,
+          "observed_fraction": 0.2745604963805584,
+          "mean_probability": 0.31483722152863747,
+          "confusion": [
+            738.0,
+            665.0,
+            123.0,
+            408.0
+          ]
+        },
+        "sex_code=1.0": {
+          "n": 1558,
+          "positives": 573,
+          "roc_auc": 0.6336283342635165,
+          "average_precision": 0.4567830996115159,
+          "brier": 0.22590246561820024,
+          "sensitivity": 0.8551483420593369,
+          "specificity": 0.32791878172588834,
+          "precision": 0.4253472222222222,
+          "npv": 0.7955665024630542,
+          "accuracy": 0.5218228498074454,
+          "observed_fraction": 0.36777920410783055,
+          "mean_probability": 0.4030048639074607,
+          "confusion": [
+            323.0,
+            662.0,
+            83.0,
+            490.0
+          ]
+        },
+        "race_code=2.0": {
+          "n": 365,
+          "positives": 92,
+          "roc_auc": 0.7088310240484152,
+          "average_precision": 0.3999862066896278,
+          "brier": 0.17495966454242837,
+          "sensitivity": 0.7608695652173914,
+          "specificity": 0.5897435897435898,
+          "precision": 0.38461538461538464,
+          "npv": 0.8797814207650273,
+          "accuracy": 0.6328767123287671,
+          "observed_fraction": 0.25205479452054796,
+          "mean_probability": 0.30824136730159274,
+          "confusion": [
+            161.0,
+            112.0,
+            22.0,
+            70.0
+          ]
+        },
+        "race_code=1.0": {
+          "n": 259,
+          "positives": 70,
+          "roc_auc": 0.6823885109599396,
+          "average_precision": 0.4554521887340399,
+          "brier": 0.18364593752120523,
+          "sensitivity": 0.7571428571428571,
+          "specificity": 0.5238095238095238,
+          "precision": 0.3706293706293706,
+          "npv": 0.853448275862069,
+          "accuracy": 0.5868725868725869,
+          "observed_fraction": 0.2702702702702703,
+          "mean_probability": 0.31702305442124906,
+          "confusion": [
+            99.0,
+            90.0,
+            17.0,
+            53.0
+          ]
+        },
+        "race_code=3.0": {
+          "n": 2117,
+          "positives": 695,
+          "roc_auc": 0.6573728359084885,
+          "average_precision": 0.4304365829262238,
+          "brier": 0.21130014244665232,
+          "sensitivity": 0.8474820143884892,
+          "specificity": 0.38045007032348804,
+          "precision": 0.40068027210884355,
+          "npv": 0.8361669242658424,
+          "accuracy": 0.533774208786018,
+          "observed_fraction": 0.32829475673122344,
+          "mean_probability": 0.37779983983235205,
+          "confusion": [
+            541.0,
+            881.0,
+            106.0,
+            589.0
+          ]
+        },
+        "race_code=7.0": {
+          "n": 224,
+          "positives": 72,
+          "roc_auc": 0.6943530701754386,
+          "average_precision": 0.5130761456648416,
+          "brier": 0.19649216397841757,
+          "sensitivity": 0.7916666666666666,
+          "specificity": 0.4605263157894737,
+          "precision": 0.41007194244604317,
+          "npv": 0.8235294117647058,
+          "accuracy": 0.5669642857142857,
+          "observed_fraction": 0.32142857142857145,
+          "mean_probability": 0.34478666118776025,
+          "confusion": [
+            70.0,
+            82.0,
+            15.0,
+            57.0
+          ]
+        },
+        "race_code=6.0": {
+          "n": 206,
+          "positives": 53,
+          "roc_auc": 0.7486743124922925,
+          "average_precision": 0.4920913578058069,
+          "brier": 0.16569973209948316,
+          "sensitivity": 0.7358490566037735,
+          "specificity": 0.5816993464052288,
+          "precision": 0.3786407766990291,
+          "npv": 0.8640776699029126,
+          "accuracy": 0.6213592233009708,
+          "observed_fraction": 0.25728155339805825,
+          "mean_probability": 0.29594297624026045,
+          "confusion": [
+            89.0,
+            64.0,
+            14.0,
+            39.0
+          ]
+        },
+        "race_code=4.0": {
+          "n": 321,
+          "positives": 122,
+          "roc_auc": 0.6851882362632836,
+          "average_precision": 0.55715892504694,
+          "brier": 0.21611143028371615,
+          "sensitivity": 0.7377049180327869,
+          "specificity": 0.507537688442211,
+          "precision": 0.4787234042553192,
+          "npv": 0.7593984962406015,
+          "accuracy": 0.5950155763239875,
+          "observed_fraction": 0.38006230529595014,
+          "mean_probability": 0.3244889972192598,
+          "confusion": [
+            101.0,
+            98.0,
+            32.0,
+            90.0
+          ]
+        }
+      },
+      "artifact_sha256": "67c195010dd953ec7d6b7179c00f3d4d775448b4d44462501d49140ea0bf5b9c"
+    }
+  },
+  "later_period": {
+    "files": {
+      "DEMO_L.xpt": {
+        "rows": 11933,
+        "sha256": "ca4374a158b493b8b0163e1388da21d57a18d1b9cecff2aa4e2fa2bec494fe23"
+      },
+      "BMX_L.xpt": {
+        "rows": 8860,
+        "sha256": "44440c416d9ad709e8b1708a5975378ab4d5b18edc39eb5015c2ae7186500170"
+      },
+      "BPXO_L.xpt": {
+        "rows": 7801,
+        "sha256": "189aa9bed689d2c69cf8d780b01de85073276fea5694dd52cdf696229f9054a6"
+      },
+      "GHB_L.xpt": {
+        "rows": 7199,
+        "sha256": "67aee0353160e2392dc0a33bece99b90764a630c76d82415ac4639105ad9dd03"
+      },
+      "BPQ_L.xpt": {
+        "rows": 8501,
+        "sha256": "0acde3af0526c375942fe0735e3bf69a0422bcbc606f98a478209d2f47baa4b5"
+      },
+      "SMQ_L.xpt": {
+        "rows": 9015,
+        "sha256": "abbefebfa5585b1e19c079fa14be20c113a4649318070197214b258d05b93c50"
+      },
+      "PAQ_L.xpt": {
+        "rows": 8153,
+        "sha256": "de34acfed4523f10f52bea06e64ed33c8db973cb38d3539eeceb2b68039248c8"
+      },
+      "SLQ_L.xpt": {
+        "rows": 8501,
+        "sha256": "918c3258b2f466ac1cae55ea45330c736dbdc573ee4dc72306e3d2b222764741"
+      },
+      "TCHOL_L.xpt": {
+        "rows": 8068,
+        "sha256": "5c3312e555bb0706fd97cbd63fcbc9e78f00bda8d2d149732d9dd368169b25d3"
+      },
+      "HDL_L.xpt": {
+        "rows": 8068,
+        "sha256": "c1bb43df5ca366f470b411c043f4aee7ae6552a7f4bca1178bc87b24fb9a7300"
+      }
+    },
+    "flow": {
+      "demographics": 11933,
+      "age_20_plus": 7809,
+      "explicit_no_reported_hypertension": 4852,
+      "no_conflicting_medication_response": 4852,
+      "exclude_known_pregnancy": 4815,
+      "at_least_two_paired_bp_readings": 3588,
+      "positive_exam_weight": 3588,
+      "complete_basic_features": 3492
+    },
+    "n": 3492,
+    "positives": 1104,
+    "missing": {
+      "age": 0,
+      "sex_code": 0,
+      "bmi": 0,
+      "waist_cm": 0,
+      "smoking_code": 4,
+      "sitting_minutes": 22,
+      "sleep_hours": 43,
+      "total_cholesterol": 285,
+      "hdl_cholesterol": 285,
+      "hba1c": 155
+    },
+    "medication_variable": "BPQ150",
+    "readings": {
+      "3": 3484,
+      "2": 8
+    }
+  },
+  "constant_baseline": {
+    "n": 3492,
+    "positives": 1104,
+    "roc_auc": 0.5,
+    "average_precision": 0.3161512027491409,
+    "brier": 0.21646018678613235,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "precision": null,
+    "npv": 0.6838487972508591,
+    "accuracy": 0.6838487972508591,
+    "observed_fraction": 0.3161512027491409,
+    "mean_probability": 0.3322932917316693,
+    "confusion": [
+      2388.0,
+      0.0,
+      1104.0,
+      0.0
+    ]
+  }
+}

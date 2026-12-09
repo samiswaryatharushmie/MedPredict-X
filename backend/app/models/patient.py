@@ -1,5 +1,7 @@
-from sqlalchemy import Column, Integer, String, DateTime
-from sqlalchemy.sql import func
+from datetime import date, datetime
+
+from sqlalchemy import Date, DateTime, Float, Integer, String, func
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.db import Base
 
@@ -7,25 +9,57 @@ from app.database.db import Base
 class Patient(Base):
     __tablename__ = "patients"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True,
+    )
 
-    first_name = Column(String(100), nullable=False)
+    first_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
 
-    last_name = Column(String(100), nullable=False)
+    last_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
 
-    gender = Column(String(20), nullable=False)
+    gender: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+    )
 
-    date_of_birth = Column(String(20), nullable=False)
+    date_of_birth: Mapped[date] = mapped_column(
+        Date,
+        nullable=False,
+    )
 
-    phone = Column(String(20), unique=True)
+    phone: Mapped[str | None] = mapped_column(
+        String(20),
+        unique=True,
+        nullable=True,
+    )
 
-    email = Column(String(150), unique=True)
+    email: Mapped[str | None] = mapped_column(
+        String(150),
+        unique=True,
+        index=True,
+        nullable=True,
+    )
 
-    height_cm = Column(Integer)
+    height_cm: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True,
+    )
 
-    weight_kg = Column(Integer)
+    weight_kg: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True,
+    )
 
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        server_default=func.now()
+        server_default=func.now(),
+        nullable=False,
     )

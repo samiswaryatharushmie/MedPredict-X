@@ -1,0 +1,74 @@
+# Python environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend generated files
+node_modules/
+.angular/
+dist/
+coverage/
+
+# Machine learning datasets
+ml/datasets/
+ml/diabetes.csv
+*.xpt
+*.XPT
+
+# Trained machine learning artifacts
+*.pkl
+*.joblib
+*.pickle
+
+# Generated research outputs
+ml/**/outputs/
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Archives
+*.zip
+
+# Editor and operating system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+
+
+__pycache__/
+*.pyc
+node_modules/
+.angular/
+dist/
+.vscode/
+.env
+*.db
+.venv/
+venv/
+*.log
+
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db-*
+.pytest_cache/
+*.bak

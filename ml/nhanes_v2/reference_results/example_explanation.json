@@ -1,0 +1,21 @@
+{
+  "target": "Single HbA1c >=6.5% in selected adults aged 20+ without reported diabetes (includes borderline); not diagnosis or future risk",
+  "model": "logistic_sigmoid",
+  "baseline_probability": 0.03292406583678209,
+  "probability": 0.03923205750561832,
+  "contributions": {
+    "age": 0.00038567822771050917,
+    "sex_code": 0.003315225498741465,
+    "bmi": -0.0015872578724562777,
+    "waist_cm": -0.0033131918022966536,
+    "smoking_code": 0.00483943788492363,
+    "sitting_minutes": 0.001251773128293082,
+    "sleep_hours": 0.0006007431434622085,
+    "systolic": 0.0005684588397763849,
+    "diastolic": 0.002984119585771458,
+    "total_cholesterol": -4.715508839756846e-05,
+    "hdl_cholesterol": -0.0026898398766920157
+  },
+  "additivity_error": 6.071532165918825e-18,
+  "warning": "Synthetic research demonstration; not diagnosis, future risk or medical advice. Shapley values are not causal."
+}
