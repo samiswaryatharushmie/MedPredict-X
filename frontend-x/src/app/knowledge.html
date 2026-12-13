@@ -1,4 +1,4 @@
-<section class="knowledge-hero"><div><div class="eyebrow">MEDPREDICT X / EVIDENCE LIBRARY</div><h1>Understand the evidence.</h1><p>Explore health concepts and the science behind our models. Every supported answer comes from a curated, versioned library.</p><span class="pill">Retrieval only · No generative AI</span></div><div class="knowledge-orbit" aria-hidden="true">✳</div></section>
+<section class="knowledge-hero"><div><div class="eyebrow">MEDPREDICT X / EVIDENCE LIBRARY</div><h1>Understand the evidence.</h1><p>Explore health concepts and the science behind our models. Every supported answer comes from a curated, versioned library.</p><span class="pill">Curated evidence library</span></div><div class="knowledge-orbit" aria-hidden="true">✳</div></section>
 <section class="panel knowledge-panel"><div class="section-head"><div><div class="eyebrow">KNOWLEDGE ASSISTANT</div><h3>Ask an educational question</h3></div><span class="pill">{{version() || 'Local library'}}</span></div>
 <div class="banner">General education only. Do not enter names, symptoms, personal test results or medications. This is not a clinical assistant or emergency service.</div>
 <form (ngSubmit)="ask(question)"><label>Question or topic<input name="question" [(ngModel)]="question" maxlength="240" placeholder="e.g. What is HbA1c?" [disabled]="busy()" required></label><button class="primary" [disabled]="busy()||!question.trim()">{{busy()?'Retrieving…':'Find explanation →'}}</button></form>
@@ -7,3 +7,36 @@
 @if(reply();as r){<article class="knowledge-answer" aria-live="polite"><div class="eyebrow">{{r.status==='matched'?'CURATED EXPLANATION':'NO SUPPORTED MATCH'}}</div><h3>{{r.title}}</h3><p>{{r.answer}}</p>@if(r.sources.length){<h4>Source references</h4>@for(s of r.sources;track s.url){<a class="knowledge-source" [href]="s.url" target="_blank" rel="noopener noreferrer"><b>{{s.title}} ↗</b><small>Source checked {{s.reviewed}}</small></a>}}</article>}
 </section>
 <section class="panel"><h3>Explore the library</h3><p>Choose a supported question. The assistant does not guess when a question is outside its library.</p><div class="knowledge-topics">@for(t of topics();track t.id){<button class="knowledge-topic" (click)="ask(t.question)" [disabled]="busy()"><small>{{t.category}}</small><b>{{t.question}}</b><span aria-hidden="true">↗</span></button>}</div></section>
+
+@if(researchEnabled){
+<section class="panel knowledge-panel">
+  <div class="eyebrow">LOCAL GENERATIVE AI / BOUNDED RAG PREVIEW</div>
+  <h3>Research assistant</h3>
+  <p>Choose a supported research question or a recognized wording. Generated explanations may contain errors; compare them with the evidence below.</p>
+  <div class="banner">General research only. No names, symptoms, personal measurements or medications. Not clinical advice.</div>
+  <form (ngSubmit)="askResearch()">
+    <label>Model<select name="researchMode" [(ngModel)]="researchMode" [disabled]="researchBusy()"><option value="fast">Fast — Phi-3</option><option value="deep">Detailed — Llama 3 (slower)</option></select></label>
+    <label>Research question<input name="researchQuestion" [(ngModel)]="researchQuestion" maxlength="240" required [disabled]="researchBusy()" placeholder="Explain ROC-AUC"></label>
+    <label><input type="checkbox" name="fictionalOnly" [(ngModel)]="fictionalOnly" [disabled]="researchBusy()"> I confirm this is a general research question with no personal health data.</label>
+    <button class="primary" [disabled]="researchBusy()||!fictionalOnly||!researchQuestion.trim()">{{researchBusy()?'Generating locally…':'Generate explanation →'}}</button>
+  </form>
+  @if(researchError()){<div class="error" role="alert">{{researchError()}}</div>}
+  @if(researchBusy()){<p role="status">Waiting for the local model. The full answer will appear when ready.</p>}
+  @if(researchReply();as r){
+    <article class="knowledge-answer" aria-live="polite">
+      <div class="eyebrow">{{r.status==='generated'?'UNVERIFIED AI-GENERATED EXPLANATION':r.status==='fallback'?'EVIDENCE ONLY — GENERATION UNAVAILABLE':'NO SUPPORTED MATCH'}}</div>
+      <p>{{r.answer}}</p><small>{{r.model}} · {{r.version}}</small>
+      <div class="banner">{{r.warning}}</div>
+      @if(r.evidence.length){<h4>Retrieved evidence (not a verification of generated claims)</h4>
+        @for(e of r.evidence;track e.id){<div><b>[{{e.id}}] {{e.title}}</b><p>{{e.text}}</p>
+          @for(s of e.sources;track s.url){<a class="knowledge-source" [href]="s.url" target="_blank" rel="noopener noreferrer">{{s.title}} ↗</a>}
+        </div>}
+      }
+    </article>
+  }
+  <h4>Suggested questions</h4>
+  <div class="knowledge-topics">@for(q of researchQuestions();track q){<button class="knowledge-topic" type="button" (click)="researchQuestion=q" [disabled]="researchBusy()">{{q}}</button>}</div>
+</section>
+}
+
+@if(researchEnabled){<mp-document-research [api]="api"/>}

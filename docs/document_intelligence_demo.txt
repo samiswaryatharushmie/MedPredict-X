@@ -1,0 +1,5 @@
+MEDPREDICT X — FICTIONAL DOCUMENT RETRIEVAL TEST
+This is a synthetic teaching fixture, not a published research paper or actual experimental evidence.
+Study objective: demonstrate how a research document retrieval system locates information in a public text file.
+Methods: a hypothetical classification experiment evaluates ranking discrimination using ROC-AUC. Calibration describes the agreement of predicted probabilities with observed outcome frequencies. Precision is the proportion of predicted positives that are observed positives.
+Study limitations: cross-sectional data cannot establish future disease risk. Selection bias and confounding may affect observed associations. No clinical validation was performed. Results cannot establish causation or justify treatment recommendations.

@@ -1,0 +1,27 @@
+<section class="panel knowledge-panel">
+  <div class="eyebrow">RESEARCH DOCUMENT INTELLIGENCE / LOCAL RETRIEVAL</div>
+  <h3>Explore a research paper</h3>
+  <p>Choose a public research document and search its extracted text. Optionally ask a local AI model to explain the matching passages.</p>
+  <div class="banner">Public research only. Never upload patient records, personal data or confidential papers. PDF (text-based, max 40 pages) or UTF-8 TXT, max 2 MiB. No OCR. Files are processed per request and are not saved by this feature.</div>
+  <form (ngSubmit)="ask()">
+    <label>Research document<input #picker type="file" accept=".pdf,.txt,application/pdf,text/plain" (change)="choose($event)" [disabled]="busy()"></label>
+    @if(file){<p>{{file.name}} · {{file.size}} bytes <button type="button" class="secondary" (click)="clear();picker.value=''" [disabled]="busy()">Remove file</button></p>}
+    <label>Question or keywords<input name="documentQuestion" [(ngModel)]="question" maxlength="240" placeholder="e.g. What are the study limitations?" [disabled]="busy()" required></label>
+    <label><input type="checkbox" name="docGenerate" [(ngModel)]="generate" [disabled]="busy()"> Generate an AI explanation (optional, unverified)</label>
+    @if(generate){<label>Local model<select name="docMode" [(ngModel)]="mode" [disabled]="busy()"><option value="fast">Fast — Phi-3</option><option value="deep">Detailed — Llama 3 (slower)</option></select></label>}
+    <label><input type="checkbox" name="docConfirm" [(ngModel)]="confirmed" [disabled]="busy()"> I confirm this is public research material and my question contains no personal health data.</label>
+    <button class="primary" [disabled]="busy()||!file||!confirmed||!question.trim()">{{busy()?'Processing locally…':generate?'Search and explain →':'Find evidence →'}}</button>
+  </form>
+  @if(error()){<div class="error" role="alert">{{error()}}</div>}
+  @if(busy()){<p role="status">Extracting and ranking passages. Optional local generation may take longer.</p>}
+  @if(reply();as r){<article class="knowledge-answer" aria-live="polite">
+    <div class="eyebrow">{{r.status==='generated'?'UNVERIFIED AI EXPLANATION':r.status==='unsupported'?'NO MATCHING PASSAGE':r.status==='fallback'?'EVIDENCE ONLY — GENERATION UNAVAILABLE':'RETRIEVED DOCUMENT EVIDENCE'}}</div>
+    <p>{{r.answer}}</p><small>{{r.version}} @if(r.model){ · {{r.model}}}</small>
+    <p>{{r.chunk_count}} indexed passages @if(r.page_count!==null){ · {{r.page_count}} PDF pages}</p>
+    <details><summary>Document fingerprint (SHA-256)</summary><small style="overflow-wrap:anywhere">{{r.sha256}}</small></details>
+    <div class="banner">{{r.warning}}</div>
+    @if(r.evidence.length){<h4>Matching passages — compare with the original document</h4>
+      @for(e of r.evidence;track e.id){<div><b>[{{e.id}}] {{e.page===null?'Text file':'PDF page '+e.page}}</b><p>{{e.text}}</p></div>}
+    }
+  </article>}
+</section>

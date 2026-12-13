@@ -1,0 +1,2 @@
+# Install separately to preserve the existing backend dependencies.
+pypdf>=5.9,<7
